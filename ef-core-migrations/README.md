@@ -64,7 +64,7 @@ openidea-plugin build
 openidea-plugin pack . --key azrapps.key --publisher azrapps
 ```
 
-Attach `azrapps.ef-core-migrations-0.1.0.oiplugin` to a GitHub release of this repository, then open a pull request in [l0ng-ai/openidea-plugins](https://github.com/l0ng-ai/openidea-plugins) adding `publishers/azrapps.toml` and `plugins/azrapps.ef-core-migrations.toml`. The plugin id's prefix (`azrapps.`) must be the publisher you sign with: change it in `plugin.toml` if you publish under another name.
+Attach `azrapps.ef-core-migrations-0.1.1.oiplugin` to a GitHub release of this repository, then open a pull request in [l0ng-ai/openidea-plugins](https://github.com/l0ng-ai/openidea-plugins) adding `publishers/azrapps.toml` and `plugins/azrapps.ef-core-migrations.toml`. The plugin id's prefix (`azrapps.`) must be the publisher you sign with: change it in `plugin.toml` if you publish under another name.
 
 ## License
 

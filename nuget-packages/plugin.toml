@@ -1,11 +1,12 @@
 id = "azrapps.nuget-packages"
 name = "NuGet Packages"
-version = "0.1.0"
+version = "0.1.1"
 description = "Manage NuGet packages in OpenIDEA. Search configured sources, install, update, downgrade or remove packages per project, and check for updates across the solution."
 description-file = "OVERVIEW.md"
 authors = ["Azrapps"]
+homepage = "https://github.com/hkilimci/openidea-plugins/tree/main/nuget-packages"
 license = "MIT"
-change-notes = "0.1.0 — NuGet tool window after Rider's: installed packages per solution or project, search, versions, install/update/remove per project, solution-wide update check, package sources."
+change-notes = "0.1.1 — The Azrapps name in plugin details now links to the plugin homepage when installed from disk."
 categories = ["tools", "frameworks"]
 icon = "icon.svg"
 engines.openidea = "^1.19"

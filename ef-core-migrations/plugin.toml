@@ -1,11 +1,12 @@
 id = "azrapps.ef-core-migrations"
 name = "Entity Framework Core Migrations"
-version = "0.1.0"
+version = "0.1.1"
 description = "Manage Entity Framework Core migrations in OpenIDEA. Add or remove migrations, generate SQL scripts, update or drop databases, and scaffold a DbContext."
 description-file = "OVERVIEW.md"
 authors = ["Azrapps"]
+homepage = "https://github.com/hkilimci/openidea-plugins/tree/main/ef-core-migrations"
 license = "MIT"
-change-notes = "0.1.0 — Add Migration, Remove Last Migration, Generate SQL Script, Update Database, Drop Database and Scaffold DbContext dialogs, after Rider's Entity Framework Core actions."
+change-notes = "0.1.1 — The Azrapps name in plugin details now links to the plugin homepage when installed from disk."
 categories = ["frameworks", "tools"]
 icon = "icon.svg"
 engines.openidea = "^1.19"
