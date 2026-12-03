@@ -1,0 +1,9 @@
+{
+  "properties": {
+    "openMigrationAfterAdd": {
+      "type": "boolean",
+      "title": "Open the new migration after Add Migration",
+      "default": true
+    }
+  }
+}

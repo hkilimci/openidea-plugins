@@ -1,0 +1,11 @@
+{
+  "name": "nuget-packages-page-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node nuget.test.mjs && node signin.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

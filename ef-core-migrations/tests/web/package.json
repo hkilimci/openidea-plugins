@@ -1,0 +1,11 @@
+{
+  "name": "ef-core-migrations-dialog-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node dialog.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

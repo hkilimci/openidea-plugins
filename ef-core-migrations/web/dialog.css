@@ -1,0 +1,310 @@
+/* Follows the IDE theme through the --openidea-* variables the frame gets. */
+:root {
+  color-scheme: light dark;
+  --bg-input: var(--openidea-bg-input, Field);
+  --fg: var(--openidea-fg, CanvasText);
+  --fg-muted: var(--openidea-fg-muted, GrayText);
+  --border: var(--openidea-border, #8884);
+  --focus: var(--openidea-focus-ring, Highlight);
+  --accent: var(--openidea-accent, #3574f0);
+  --on-accent: var(--openidea-fg-on-accent, #fff);
+  --danger: var(--openidea-danger, #e5534b);
+  --font-ui: var(--openidea-font-ui, system-ui, sans-serif);
+  --font-mono: var(--openidea-font-mono, ui-monospace, monospace);
+  --font-size: var(--openidea-font-size, 13px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  color: var(--fg);
+  font: var(--font-size) / 1.4 var(--font-ui);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+form[hidden],
+[hidden] {
+  display: none !important;
+}
+
+/* Scrolls when the dialog is small; the buttons stay put. */
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px 8px;
+}
+
+/* "Common ─────────": a title with a rule, as Rider's dialog groups. */
+.section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font: inherit;
+  font-weight: 400;
+}
+
+.section::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  /* One label column for all groups, so the fields line up. */
+  grid-template-columns: 11.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding-left: 24px;
+}
+
+/* A row is a label and its field (and maybe a hint) laid out by the grid. */
+.row {
+  display: contents;
+}
+
+label,
+.label {
+  white-space: nowrap;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-input);
+  color: var(--fg);
+  font: inherit;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.5;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+input::placeholder {
+  color: var(--fg-muted);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.with-button {
+  position: relative;
+  min-width: 0;
+}
+
+.with-button input {
+  padding-right: 32px;
+}
+
+.with-button .icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 24px;
+  min-width: 0;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: var(--fg-muted);
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.icon:hover {
+  color: var(--fg);
+}
+
+.hint {
+  margin-top: -4px;
+  color: var(--fg-muted);
+  white-space: normal;
+}
+
+.hint a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hint a:hover {
+  text-decoration: underline;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: normal;
+}
+
+.check input {
+  margin: 0;
+  flex: none;
+}
+
+/* A checkbox from the left edge, as Rider lays out its option checkboxes. */
+.check.wide,
+.warning {
+  grid-column: 1 / -1;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.info {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info .id {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.info .none {
+  color: var(--fg-muted);
+}
+
+.warning {
+  padding: 6px 10px;
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  color: var(--fg);
+}
+
+.preview pre {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 0.92em / 1.45 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+pre:empty::before {
+  content: "—";
+  color: var(--fg-muted);
+}
+
+.errors {
+  padding: 0 20px;
+  color: var(--danger);
+}
+
+.errors:empty {
+  display: none;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px 14px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* macOS: the IDE's own Close button sits right under the page. */
+.host-close #cancel {
+  display: none;
+}
+
+.host-close footer {
+  padding-bottom: 4px;
+}
+
+button {
+  min-width: 76px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  cursor: default;
+}
+
+button.round {
+  min-width: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--fg-muted);
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+button.primary.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--fg-muted);
+}

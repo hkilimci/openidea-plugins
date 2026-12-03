@@ -1,0 +1,5 @@
+/target
+/dist
+*.oiplugin
+*.key
+node_modules/

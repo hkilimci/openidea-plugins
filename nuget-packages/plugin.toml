@@ -1,0 +1,63 @@
+id = "azrapps.nuget-packages"
+name = "NuGet Packages"
+version = "0.1.0"
+description = "Manage NuGet packages in OpenIDEA. Search configured sources, install, update, downgrade or remove packages per project, and check for updates across the solution."
+description-file = "OVERVIEW.md"
+authors = ["Azrapps"]
+license = "MIT"
+change-notes = "0.1.0 — NuGet tool window after Rider's: installed packages per solution or project, search, versions, install/update/remove per project, solution-wide update check, package sources."
+categories = ["tools", "frameworks"]
+icon = "icon.svg"
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "process:dotnet", "storage"]
+
+[capabilities.reasons]
+"project.read" = "Reads .csproj files, Directory.Packages.props and Directory.Build.props to list the packages each project references, and opens them from the details pane."
+"process:dotnet" = "Runs `dotnet package search/add/remove/list` (or `dotnet add/remove/list package` on older SDKs), `dotnet msbuild -getItem` for central versions it cannot read, and `dotnet nuget list/enable/disable source`; Sign In saves credentials with `dotnet nuget update source` in your user NuGet.Config. Your NuGet.Config sources and credentials apply. It runs nothing else."
+"storage" = "Remembers whether prerelease versions are shown."
+
+# --- The tool window ---------------------------------------------------------
+
+[[contributes.views]]
+id = "nuget"
+title = "NuGet"
+icon = "icon.svg"
+location = "bottom"
+web = "web/nuget.html"
+
+# --- Actions -------------------------------------------------------------------
+
+[[contributes.commands]]
+id = "manage-packages"
+title = "Manage NuGet Packages"
+category = "NuGet"
+
+[[contributes.commands]]
+id = "manage-solution-packages"
+title = "Manage NuGet Packages for Solution"
+category = "NuGet"
+
+[[contributes.commands]]
+id = "show-log"
+title = "Show NuGet Log"
+category = "NuGet"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "manage-packages"
+
+[[contributes.menus]]
+menu = "tools"
+command = "manage-solution-packages"
+
+# --- Sign in to a package source ------------------------------------------------
+
+[[contributes.dialogs]]
+id = "sign-in"
+title = "Sign In to Package Source"
+web = "web/signin.html"
+width = 520
+height = 360

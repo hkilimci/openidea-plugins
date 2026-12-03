@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NuGet</title>
+    <link rel="stylesheet" href="nuget.css" />
+  </head>
+  <body>
+    <div id="app" hidden>
+      <!-- Tabs and the actions of the window --------------------------------------->
+      <header class="tabs">
+        <div role="tablist">
+          <button type="button" role="tab" id="tabPackages" aria-selected="true" aria-controls="packages">Packages</button>
+          <button type="button" role="tab" id="tabSources" aria-selected="false" aria-controls="sources">Sources</button>
+        </div>
+        <span class="spacer"></span>
+        <button type="button" class="tool" id="refresh" title="Reload the projects' package references">Refresh</button>
+        <button type="button" class="tool" id="checkUpdates" title="Ask the package sources for newer versions (restores the solution)">Check for Updates</button>
+        <button type="button" class="tool" id="showLog" title="The NuGet output">Log</button>
+      </header>
+
+      <!-- Packages ---------------------------------------------------------------------->
+      <section id="packages" role="tabpanel" aria-labelledby="tabPackages">
+        <div class="toolbar">
+          <input id="search" type="search" spellcheck="false" placeholder="Search packages" autocomplete="off" />
+          <select id="project" title="Show the packages of"></select>
+          <label class="check"><input id="prerelease" type="checkbox" /><span>Prerelease</span></label>
+        </div>
+        <div class="split">
+          <div class="list" id="list" role="listbox" aria-label="Packages" tabindex="0"></div>
+          <div class="details" id="details">
+            <div class="empty" id="detailsEmpty">Select a package to see its versions and projects.</div>
+            <div id="detailsBody" hidden>
+              <div class="title">
+                <h2 id="pkgId"></h2>
+                <span id="pkgLatest" class="muted"></span>
+              </div>
+              <p id="pkgDescription" class="description"></p>
+              <div id="pkgMeta" class="meta"></div>
+              <div class="version-row">
+                <label for="version">Version:</label>
+                <select id="version"></select>
+                <span id="versionNote" class="muted"></span>
+              </div>
+              <div id="centralNote" class="note" hidden></div>
+              <div class="bulk">
+                <button type="button" id="installAll" hidden>Install in All Projects</button>
+                <button type="button" id="updateAll" hidden>Update All</button>
+              </div>
+              <table class="projects">
+                <thead><tr><th>Project</th><th>Installed</th><th></th></tr></thead>
+                <tbody id="projectRows"></tbody>
+              </table>
+              <div id="detailsProblems" class="problems"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sources ------------------------------------------------------------------------->
+      <section id="sources" role="tabpanel" aria-labelledby="tabSources" hidden>
+        <p class="muted intro">The sources of the NuGet.Config files that apply to this solution. Unchecking one disables it (<code>dotnet nuget disable source</code>).</p>
+        <table class="sources">
+          <thead><tr><th></th><th>Name</th><th>Source</th><th></th></tr></thead>
+          <tbody id="sourceRows"></tbody>
+        </table>
+        <div id="sourcesError" class="problems"></div>
+      </section>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </div>
+    <div id="loading" class="loading">Reading the solution…</div>
+    <script src="nuget.js"></script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entity Framework Core</title>
+    <link rel="stylesheet" href="dialog.css" />
+  </head>
+  <body>
+    <!--
+      One page for the six dialogs. A row with data-op shows only in those
+      operations (space-separated); data-not-op hides it in those.
+    -->
+    <form id="form" autocomplete="off" novalidate hidden>
+      <div class="content">
+        <!-- Common ----------------------------------------------------------------->
+        <h2 class="section"><span>Common</span></h2>
+        <div class="grid">
+          <div class="row" data-op="addMigration">
+            <label for="migrationName">Migration name:</label>
+            <input id="migrationName" spellcheck="false" placeholder="AddTransformerTable" />
+          </div>
+
+          <div class="row" data-op="updateDatabase">
+            <label for="targetMigration">Target migration:</label>
+            <select id="targetMigration"></select>
+            <span></span>
+            <div class="hint">Use <code>0</code> as a target migration to undo all applied migrations</div>
+          </div>
+
+          <div class="row" data-op="generateScript">
+            <label for="fromMigration">From migration:</label>
+            <select id="fromMigration"></select>
+            <label for="toMigration">To migration:</label>
+            <select id="toMigration"></select>
+            <span></span>
+            <div class="hint">The script takes the database from the first migration to the second; going back generates a revert script.</div>
+          </div>
+
+          <div class="row" data-op="scaffoldDbContext">
+            <label for="scaffoldConnection">Connection:</label>
+            <input id="scaffoldConnection" list="connectionNames" spellcheck="false" placeholder="Name=ConnectionStrings:Default, or a connection string" />
+            <label for="provider">Provider:</label>
+            <input id="provider" list="providers" spellcheck="false" placeholder="Npgsql.EntityFrameworkCore.PostgreSQL" />
+            <datalist id="providers"></datalist>
+          </div>
+
+          <div class="row">
+            <label for="migrationsProject" id="migrationsProjectLabel">Migrations project:</label>
+            <select id="migrationsProject"></select>
+          </div>
+
+          <div class="row">
+            <label for="startupProject">Startup project:</label>
+            <select id="startupProject"></select>
+            <span></span>
+            <div class="hint">Your project is not listed? <a href="#" id="projectsHelp">Help ↗</a></div>
+          </div>
+
+          <div class="row" data-not-op="scaffoldDbContext">
+            <label for="context">DbContext class:</label>
+            <select id="context"></select>
+          </div>
+
+          <div class="row" data-op="removeMigration">
+            <span class="label">Migration to remove:</span>
+            <div id="lastMigration" class="info"></div>
+          </div>
+        </div>
+
+        <!-- Additional Options -------------------------------------------------------->
+        <h2 class="section"><span>Additional Options</span></h2>
+        <div class="grid">
+          <div class="row" data-op="addMigration">
+            <label for="outputDir">Migrations folder:</label>
+            <div class="with-button">
+              <input id="outputDir" spellcheck="false" placeholder="Migrations" />
+              <button type="button" class="icon" data-browse="outputDir" title="Choose a folder" aria-label="Choose a folder">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.5 1.5h7.3v8.5h-13z" /></svg>
+              </button>
+            </div>
+            <span></span>
+            <div class="hint">The path is relative to the migrations project folder. If left empty, the <code>--output-dir</code> option will be omitted.</div>
+          </div>
+
+          <div class="row" data-op="removeMigration">
+            <label class="check wide"><input id="force" type="checkbox" /><span>Revert the migration if it has been applied to the database (<code>--force</code>)</span></label>
+          </div>
+
+          <div class="row" data-op="generateScript">
+            <label for="outputFile">Output file:</label>
+            <div class="with-button">
+              <input id="outputFile" spellcheck="false" placeholder="Opens in an editor tab" />
+              <button type="button" class="icon" data-browse="outputFile" title="Choose a file" aria-label="Choose a file">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.5 1.5h7.3v8.5h-13z" /></svg>
+              </button>
+            </div>
+            <span></span>
+            <div class="hint">Relative to the solution folder. If left empty, the script opens in an editor tab.</div>
+            <label class="check wide"><input id="idempotent" type="checkbox" /><span>Make the script idempotent: apply only what is missing (<code>--idempotent</code>)</span></label>
+            <label class="check wide"><input id="noTransactions" type="checkbox" /><span>Don't generate SQL transaction statements (<code>--no-transactions</code>)</span></label>
+          </div>
+
+          <div class="row" data-op="updateDatabase">
+            <label class="check wide"><input id="useDefaultConnection" type="checkbox" checked /><span>Use the default connection of the startup project</span></label>
+            <label for="connection">Connection:</label>
+            <input id="connection" list="connectionNames" spellcheck="false" placeholder="Name=ConnectionStrings:Default, or a connection string" />
+          </div>
+
+          <div class="row" data-op="dropDatabase">
+            <div class="warning">Drops the database the DbContext connects to. All of its data is deleted; you are asked once more before it runs.</div>
+            <label class="check wide"><input id="dryRun" type="checkbox" /><span>Only show which database would be dropped (<code>--dry-run</code>)</span></label>
+          </div>
+
+          <div class="row" data-op="scaffoldDbContext">
+            <label for="entitiesDir">Output folder:</label>
+            <div class="with-button">
+              <input id="entitiesDir" spellcheck="false" placeholder="The project folder" />
+              <button type="button" class="icon" data-browse="entitiesDir" title="Choose a folder" aria-label="Choose a folder">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.5 1.5h7.3v8.5h-13z" /></svg>
+              </button>
+            </div>
+            <label for="entitiesNamespace">Namespace:</label>
+            <input id="entitiesNamespace" spellcheck="false" placeholder="From the folder" />
+            <label for="contextName">DbContext name:</label>
+            <input id="contextName" spellcheck="false" placeholder="From the database name" />
+            <label for="contextDir">DbContext folder:</label>
+            <div class="with-button">
+              <input id="contextDir" spellcheck="false" placeholder="The output folder" />
+              <button type="button" class="icon" data-browse="contextDir" title="Choose a folder" aria-label="Choose a folder">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.5 1.5h7.3v8.5h-13z" /></svg>
+              </button>
+            </div>
+            <label for="contextNamespace">DbContext namespace:</label>
+            <input id="contextNamespace" spellcheck="false" placeholder="The namespace of the entity types" />
+            <label for="schemas">Schemas:</label>
+            <input id="schemas" spellcheck="false" placeholder="All schemas" />
+            <label for="tables">Tables:</label>
+            <input id="tables" spellcheck="false" placeholder="All tables" />
+            <span></span>
+            <div class="hint">Separate names with commas. Tables may be schema-qualified (<code>sales.orders</code>).</div>
+            <label class="check wide"><input id="dataAnnotations" type="checkbox" /><span>Use attributes to configure the model (<code>--data-annotations</code>)</span></label>
+            <label class="check wide"><input id="useDatabaseNames" type="checkbox" /><span>Use table and column names exactly as in the database (<code>--use-database-names</code>)</span></label>
+            <label class="check wide"><input id="noOnconfiguring" type="checkbox" /><span>Don't generate <code>OnConfiguring</code> (<code>--no-onconfiguring</code>)</span></label>
+            <label class="check wide"><input id="noPluralize" type="checkbox" /><span>Don't pluralize names (<code>--no-pluralize</code>)</span></label>
+            <label class="check wide"><input id="scaffoldForce" type="checkbox" /><span>Overwrite existing files (<code>--force</code>)</span></label>
+          </div>
+        </div>
+        <datalist id="connectionNames"></datalist>
+
+        <!-- Build Options ------------------------------------------------------------>
+        <h2 class="section"><span>Build Options</span></h2>
+        <div class="grid">
+          <div class="row">
+            <label class="check wide"><input id="noBuild" type="checkbox" /><span>Skip project build process (<code>--no-build</code>)</span></label>
+          </div>
+          <div class="row">
+            <label for="buildConfiguration">Build configuration:</label>
+            <select id="buildConfiguration"></select>
+          </div>
+          <div class="row">
+            <label for="targetFramework">Target framework:</label>
+            <select id="targetFramework"></select>
+          </div>
+        </div>
+
+        <!-- Execution ---------------------------------------------------------------->
+        <h2 class="section"><span>Execution</span></h2>
+        <div class="grid">
+          <div class="row">
+            <label class="check wide"><input id="verbose" type="checkbox" /><span>Enable diagnostic logging (<code>--verbose</code>)</span></label>
+          </div>
+          <div class="row">
+            <label for="additionalArguments">Additional arguments:</label>
+            <input id="additionalArguments" spellcheck="false" placeholder="-- --environment Development" />
+          </div>
+          <div class="row">
+            <span class="label">EF Core tools:</span>
+            <div id="tools" class="info"></div>
+          </div>
+        </div>
+
+        <section id="preview" class="preview" hidden>
+          <pre id="commandLine" aria-live="polite"></pre>
+        </section>
+      </div>
+
+      <div id="errors" class="errors" role="alert"></div>
+      <footer>
+        <button type="button" id="help" class="round" title="Help" aria-label="Help">?</button>
+        <button type="button" id="togglePreview" aria-pressed="false">Preview</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="ok" class="primary" disabled>OK</button>
+      </footer>
+    </form>
+    <div id="loading" class="loading">Scanning the solution…</div>
+    <script src="dialog.js"></script>
+  </body>
+</html>

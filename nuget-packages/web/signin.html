@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign In to Package Source</title>
+    <link rel="stylesheet" href="signin.css" />
+  </head>
+  <body>
+    <form id="form" autocomplete="off" novalidate hidden>
+      <div class="content">
+        <p class="lead">Credentials for <strong id="source"></strong><br /><span id="url" class="muted"></span></p>
+        <div class="grid">
+          <label for="username">Username:</label>
+          <input id="username" spellcheck="false" autocapitalize="off" />
+          <label for="password" id="passwordLabel">Password:</label>
+          <input id="password" type="password" spellcheck="false" />
+        </div>
+        <p id="github" class="hint" hidden>
+          GitHub Packages: your GitHub username and a <strong>classic</strong> personal access token with the
+          <code>read:packages</code> scope (authorize it for the organization if it uses SSO).
+          <a href="#" id="createToken">Create a token ↗</a>
+        </p>
+        <p class="hint" id="storage"></p>
+        <div id="error" class="error" role="alert"></div>
+      </div>
+      <footer>
+        <span class="spacer"></span>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="ok" class="primary">Sign In</button>
+      </footer>
+    </form>
+    <div id="loading" class="loading">…</div>
+    <script src="signin.js"></script>
+  </body>
+</html>

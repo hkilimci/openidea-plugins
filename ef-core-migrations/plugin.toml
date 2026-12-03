@@ -1,0 +1,159 @@
+id = "azrapps.ef-core-migrations"
+name = "Entity Framework Core Migrations"
+version = "0.1.0"
+description = "Manage Entity Framework Core migrations in OpenIDEA. Add or remove migrations, generate SQL scripts, update or drop databases, and scaffold a DbContext."
+description-file = "OVERVIEW.md"
+authors = ["Azrapps"]
+license = "MIT"
+change-notes = "0.1.0 — Add Migration, Remove Last Migration, Generate SQL Script, Update Database, Drop Database and Scaffold DbContext dialogs, after Rider's Entity Framework Core actions."
+categories = ["frameworks", "tools"]
+icon = "icon.svg"
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "process:dotnet", "storage"]
+
+[capabilities.reasons]
+"project.read" = "Reads .csproj files, the names (not the values) of ConnectionStrings in appsettings*.json, and searches C# sources to list the solution's projects, DbContext classes and migrations; opens the files EF Core generates."
+"process:dotnet" = "Runs `dotnet ef` (migrations add/remove/script, database update/drop, dbcontext scaffold, and --version for the dialogs' EF Core tools line) in the project folder."
+"storage" = "Remembers the projects, DbContext, folders and build options you chose last time. Connection strings are never stored."
+
+# --- Actions (Find Action, Tools menu, Project view) ------------------------
+
+[[contributes.commands]]
+id = "add-migration"
+title = "Add Migration…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "remove-migration"
+title = "Remove Last Migration…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "generate-script"
+title = "Generate SQL Script…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "update-database"
+title = "Update Database…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "drop-database"
+title = "Drop Database…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "scaffold-dbcontext"
+title = "Scaffold DbContext…"
+category = "Entity Framework Core"
+
+[[contributes.commands]]
+id = "show-output"
+title = "Show Entity Framework Core Output"
+category = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "tools"
+command = "add-migration"
+
+[[contributes.menus]]
+menu = "tools"
+command = "remove-migration"
+
+[[contributes.menus]]
+menu = "tools"
+command = "generate-script"
+
+[[contributes.menus]]
+menu = "tools"
+command = "update-database"
+
+[[contributes.menus]]
+menu = "tools"
+command = "drop-database"
+
+[[contributes.menus]]
+menu = "tools"
+command = "scaffold-dbcontext"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "add-migration"
+submenu = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "remove-migration"
+submenu = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "generate-script"
+submenu = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "update-database"
+submenu = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "drop-database"
+submenu = "Entity Framework Core"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "scaffold-dbcontext"
+submenu = "Entity Framework Core"
+
+# --- Dialogs (one page, six modes) ------------------------------------------
+
+[[contributes.dialogs]]
+id = "add-migration-dialog"
+title = "Add Migration"
+web = "web/dialog.html"
+width = 760
+height = 720
+
+[[contributes.dialogs]]
+id = "remove-migration-dialog"
+title = "Remove Last Migration"
+web = "web/dialog.html"
+width = 760
+height = 600
+
+[[contributes.dialogs]]
+id = "generate-script-dialog"
+title = "Generate SQL Script"
+web = "web/dialog.html"
+width = 760
+height = 720
+
+[[contributes.dialogs]]
+id = "update-database-dialog"
+title = "Update Database"
+web = "web/dialog.html"
+width = 760
+height = 740
+
+[[contributes.dialogs]]
+id = "drop-database-dialog"
+title = "Drop Database"
+web = "web/dialog.html"
+width = 760
+height = 620
+
+[[contributes.dialogs]]
+id = "scaffold-dbcontext-dialog"
+title = "Scaffold DbContext"
+web = "web/dialog.html"
+width = 760
+height = 880
+
+[contributes.settings]
+title = "Entity Framework Core"
+schema = "settings.schema.json"

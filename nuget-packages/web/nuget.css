@@ -1,0 +1,482 @@
+/* Follows the IDE theme through the --openidea-* variables the frame gets. */
+:root {
+  color-scheme: light dark;
+  --bg-input: var(--openidea-bg-input, Field);
+  --bg-hover: var(--openidea-bg-hover, #8881);
+  --bg-selected: var(--openidea-bg-selected, #3574f033);
+  --fg: var(--openidea-fg, CanvasText);
+  --fg-muted: var(--openidea-fg-muted, GrayText);
+  --border: var(--openidea-border, #8884);
+  --focus: var(--openidea-focus-ring, Highlight);
+  --accent: var(--openidea-accent, #3574f0);
+  --on-accent: var(--openidea-fg-on-accent, #fff);
+  --danger: var(--openidea-danger, #e5534b);
+  --success: var(--openidea-success, #57965c);
+  --warning: var(--openidea-warning, #c69026);
+  --font-ui: var(--openidea-font-ui, system-ui, sans-serif);
+  --font-mono: var(--openidea-font-mono, ui-monospace, monospace);
+  --font-size: var(--openidea-font-size, 13px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  color: var(--fg);
+  font: var(--font-size) / 1.4 var(--font-ui);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* --- Tabs ---------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+[role="tab"] {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+}
+
+[role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--fg);
+}
+
+.spacer {
+  flex: 1;
+}
+
+button {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+}
+
+button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+button.tool {
+  border-color: transparent;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+button.danger {
+  color: var(--danger);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.list:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Search toolbar ------------------------------------------------------ */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+input:not([type="checkbox"]),
+select {
+  height: 26px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-input);
+  color: var(--fg);
+  font: inherit;
+}
+
+#search {
+  flex: 1;
+}
+
+#project {
+  max-width: 40%;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.check input {
+  margin: 0;
+}
+
+/* --- List and details ---------------------------------------------------- */
+
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 38%) minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.list {
+  overflow: auto;
+  border-right: 1px solid var(--border);
+}
+
+.group {
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--openidea-bg, Canvas);
+  color: var(--fg-muted);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.group > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group .updates {
+  flex: none;
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 10px;
+}
+
+.item:hover {
+  background: var(--bg-hover);
+}
+
+.item[aria-selected="true"] {
+  background: var(--bg-selected);
+}
+
+.item .id {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item .version {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.item .newer {
+  color: var(--accent);
+}
+
+.source-problem,
+.list-note {
+  padding: 3px 10px 6px;
+  color: var(--fg-muted);
+  font-size: 0.92em;
+}
+
+.source-problem {
+  color: var(--warning);
+}
+
+.details {
+  overflow: auto;
+  padding: 10px 14px;
+}
+
+.empty {
+  color: var(--fg-muted);
+  padding-top: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 6px 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--fg-muted);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.version-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+#version {
+  min-width: 160px;
+}
+
+.note {
+  margin: 4px 0;
+  color: var(--fg-muted);
+}
+
+.bulk {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.bulk:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+td {
+  padding: 3px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  vertical-align: middle;
+}
+
+/* The project name gives way; the version and buttons never wrap or clip. */
+td.name {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+td.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td:nth-child(2) {
+  white-space: nowrap;
+}
+
+td.actions button + button {
+  margin-left: 6px;
+}
+
+td .installed {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.badge {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--fg-muted);
+  font-size: 0.85em;
+}
+
+.problems:not(:empty) {
+  margin-top: 8px;
+  color: var(--warning);
+  white-space: pre-wrap;
+}
+
+/* --- Sources -------------------------------------------------------------- */
+
+#sources {
+  overflow: auto;
+  padding: 8px 12px;
+}
+
+.intro {
+  margin: 0 0 8px;
+}
+
+.sources td:first-child {
+  width: 28px;
+}
+
+.sources td:nth-child(3) {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.sign-in {
+  white-space: nowrap;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* --- Status ---------------------------------------------------------------- */
+
+.status {
+  min-height: 22px;
+  padding: 2px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status.busy::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: -1px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--fg-muted);
+}
+
+/* Docked narrow (a side tool window): the list above the details. */
+@media (max-width: 640px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(90px, 38%) minmax(0, 1fr);
+  }
+
+  .list {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  #search {
+    flex-basis: 100%;
+  }
+
+  #project {
+    max-width: none;
+    flex: 1;
+  }
+
+  .tabs button.tool {
+    padding: 0 6px;
+  }
+}
